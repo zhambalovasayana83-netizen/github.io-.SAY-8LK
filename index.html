@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Интерактивная лекция №8: профессия фронтенд-разработчика, фреймворки, карьерный трек и план развития на 90 дней.">
+<title>Лекция 08 · Профессия фронтенд-разработчика</title>
+<style>
+:root{
+--ink:#070b16;--ink2:#0b1122;--surface:#101a31;--surface2:#16223d;--overlay:#1b2a4a;
+--line:#26375c;--line2:#33487a;
+--cyan:#00e5ff;--blue:#4d7cff;--magenta:#ff2d95;--lime:#a3ff12;--amber:#ffb020;
+--red:#ff4757;--green:#2ee59d;
+--text:#eef3ff;--muted:#9aa7c7;--dim:#6c7a9e;
+--grad:linear-gradient(120deg,var(--cyan),var(--blue) 38%,var(--magenta) 72%,var(--amber));
+--r-lg:24px;--r-md:16px;--r-sm:10px;
+--shadow:0 18px 60px rgba(0,0,0,.45);
+--nav-h:76px;
+--mono:"JetBrains Mono","Fira Code",Consolas,monospace;
+--sans:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 18px)}
+body{
+font-family:var(--sans);background:var(--ink);color:var(--text);
+line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--magenta);color:#fff}
+::-webkit-scrollbar{width:12px}
+::-webkit-scrollbar-track{background:var(--ink2)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--blue),var(--magenta));border-radius:99px;border:3px solid var(--ink2)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(var(--cyan),var(--magenta))}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+img{max-width:100%;display:block}
+code,pre{font-family:var(--mono)}
+
+.bg{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.bg::before{
+content:"";position:absolute;inset:0;
+background:
+radial-gradient(60% 50% at 12% 8%,rgba(0,229,255,.16),transparent 60%),
+radial-gradient(50% 45% at 88% 18%,rgba(255,45,149,.14),transparent 60%),
+radial-gradient(55% 55% at 50% 92%,rgba(163,255,18,.10),transparent 62%),
+linear-gradient(180deg,var(--ink),var(--ink2) 55%,var(--ink));
+}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:drift 22s ease-in-out infinite alternate}
+.blob.b1{width:520px;height:520px;left:-140px;top:6%;background:radial-gradient(circle,rgba(0,229,255,.5),transparent 68%)}
+.blob.b2{width:460px;height:460px;right:-120px;top:24%;background:radial-gradient(circle,rgba(255,45,149,.45),transparent 68%);animation-delay:-7s}
+.blob.b3{width:560px;height:560px;left:32%;bottom:-220px;background:radial-gradient(circle,rgba(77,124,255,.42),transparent 68%);animation-delay:-13s}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(60px,-46px,0) scale(1.12)}}
+.grain{position:fixed;inset:0;z-index:-1;opacity:.055;pointer-events:none;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E")}
+.particles{position:absolute;inset:0}
+.particle{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--cyan);opacity:.5;animation:float linear infinite}
+@keyframes float{from{transform:translateY(105vh) scale(.6)}to{transform:translateY(-12vh) scale(1.1)}}
+
+.nav{
+position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:100;
+display:flex;align-items:center;gap:22px;padding:0 clamp(16px,4vw,44px);
+background:rgba(7,11,22,.72);backdrop-filter:blur(18px);
+border-bottom:1px solid rgba(51,72,122,.55);
+}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:0 0 auto}
+.brand-mark{width:40px;height:40px;border-radius:12px;background:var(--grad);display:grid;place-items:center;font-weight:900;color:#06101c;box-shadow:0 0 26px rgba(0,229,255,.35)}
+.brand-text{display:flex;flex-direction:column;line-height:1.1}
+.brand-text b{font-size:.95rem;letter-spacing:.04em}
+.brand-text span{font-size:.72rem;color:var(--muted)}
+.nav-links{display:flex;gap:4px;margin-left:auto;align-items:center}
+.nav-links a{
+text-decoration:none;font-size:.86rem;color:var(--muted);padding:9px 13px;border-radius:99px;
+transition:.2s;white-space:nowrap;border:1px solid transparent;
+}
+.nav-links a:hover{color:var(--text);background:rgba(77,124,255,.14)}
+.nav-links a.active{color:#06101c;background:var(--grad);font-weight:700;border-color:transparent}
+.nav-cta{
+margin-left:8px;padding:10px 16px;border-radius:99px;border:none;font-weight:800;font-size:.84rem;
+background:linear-gradient(120deg,var(--lime),var(--cyan));color:#06101c;text-decoration:none;
+box-shadow:0 0 24px rgba(163,255,18,.25);
+}
+.progress-line{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--grad);box-shadow:0 0 12px var(--cyan)}
+.menu-btn{display:none;margin-left:auto;background:rgba(22,34,61,.9);border:1px solid var(--line2);border-radius:12px;width:44px;height:44px}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:20px;height:2px;background:var(--text);margin:0 auto;position:relative;transition:.25s}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+.menu-btn[aria-expanded="true"] span{background:transparent}
+.menu-btn[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
+
+main{padding-top:var(--nav-h)}
+.wrap{width:min(1180px,calc(100% - 36px));margin:0 auto}
+section{padding:clamp(64px,9vw,116px) 0;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin-bottom:16px}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--grad);border-radius:2px}
+h1,h2,h3{line-height:1.12;letter-spacing:-.025em}
+h1{font-size:clamp(2.5rem,6.4vw,5.1rem);font-weight:900}
+h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:850;margin-bottom:14px}
+h3{font-size:1.18rem;font-weight:750}
+.lead{font-size:clamp(1.02rem,1.6vw,1.2rem);color:var(--muted);max-width:760px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.section-head{margin-bottom:38px}
+.section-head .lead{margin-top:8px}
+
+.hero{min-height:calc(100vh - var(--nav-h));display:flex;align-items:center;padding-top:34px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:46px;align-items:center}
+.hero h1{margin-bottom:22px}
+.hero .lead{font-size:clamp(1.05rem,1.8vw,1.28rem);margin-bottom:30px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px}
+.btn{
+display:inline-flex;align-items:center;justify-content:center;gap:9px;
+padding:14px 24px;border-radius:14px;border:1px solid transparent;font-weight:750;text-decoration:none;
+transition:transform .18s,box-shadow .18s,background .18s;position:relative;overflow:hidden;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn-primary{background:var(--grad);color:#06101c;box-shadow:0 10px 34px rgba(0,229,255,.24)}
+.btn-ghost{background:rgba(22,34,61,.7);border-color:var(--line2);color:var(--text)}
+.btn-ghost:hover{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,229,255,.12)}
+.hero-stats{display:flex;gap:12px;flex-wrap:wrap}
+.stat{background:rgba(16,26,49,.72);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 18px;min-width:132px}
+.stat b{display:block;font-size:1.5rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:.8rem;color:var(--muted)}
+.hero-card{
+background:linear-gradient(160deg,rgba(22,34,61,.92),rgba(11,17,34,.94));
+border:1px solid var(--line2);border-radius:var(--r-lg);padding:26px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.hero-card::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 90% 0%,rgba(255,45,149,.16),transparent 60%);pointer-events:none}
+.terminal{background:#060a14;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;position:relative}
+.terminal-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:rgba(22,34,61,.8);border-bottom:1px solid var(--line)}
+.dot{width:10px;height:10px;border-radius:50%}
+.dot.r{background:var(--red)}.dot.a{background:var(--amber)}.dot.g{background:var(--green)}
+.terminal-title{margin-left:8px;font-family:var(--mono);font-size:.74rem;color:var(--dim)}
+.terminal-body{padding:18px;font-family:var(--mono);font-size:.82rem;line-height:1.85;color:#cfe0ff;min-height:250px}
+.tline{opacity:0;transform:translateY(6px);animation:tin .4s forwards}
+.tline:nth-child(1){animation-delay:.2s}.tline:nth-child(2){animation-delay:.5s}.tline:nth-child(3){animation-delay:.8s}
+.tline:nth-child(4){animation-delay:1.1s}.tline:nth-child(5){animation-delay:1.4s}.tline:nth-child(6){animation-delay:1.7s}
+.tline:nth-child(7){animation-delay:2s}
+@keyframes tin{to{opacity:1;transform:none}}
+.tk{color:var(--magenta)}.tf{color:var(--cyan)}.ts{color:var(--lime)}.tc{color:var(--dim)}.tn{color:var(--amber)}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--lime);vertical-align:-2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero-note{margin-top:18px;font-size:.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start}
+.hero-note b{color:var(--lime)}
+
+.card{
+background:linear-gradient(160deg,rgba(22,34,61,.78),rgba(13,20,38,.86));
+border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;box-shadow:0 10px 40px rgba(0,0,0,.22);
+}
+.card.hoverable{transition:transform .22s,border-color .22s,box-shadow .22s}
+.card.hoverable:hover{transform:translateY(-5px);border-color:var(--line2);box-shadow:0 18px 54px rgba(0,0,0,.34)}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;font-size:.72rem;font-weight:750;letter-spacing:.03em;border:1px solid}
+.badge.cyan{color:var(--cyan);border-color:rgba(0,229,255,.4);background:rgba(0,229,255,.09)}
+.badge.mag{color:var(--magenta);border-color:rgba(255,45,149,.4);background:rgba(255,45,149,.09)}
+.badge.lime{color:var(--lime);border-color:rgba(163,255,18,.4);background:rgba(163,255,18,.09)}
+.badge.amber{color:var(--amber);border-color:rgba(255,176,32,.4);background:rgba(255,176,32,.09)}
+.badge.blue{color:var(--blue);border-color:rgba(77,124,255,.45);background:rgba(77,124,255,.1)}
+.badge.red{color:var(--red);border-color:rgba(255,71,87,.4);background:rgba(255,71,87,.09)}
+
+.spec-layout{display:grid;grid-template-columns:.95fr 1.05fr;gap:22px;align-items:start}
+.spec-list{display:flex;flex-direction:column;gap:12px}
+.spec-item{
+width:100%;text-align:left;background:rgba(16,26,49,.7);border:1px solid var(--line);border-radius:var(--r-md);
+padding:16px 18px;display:flex;gap:14px;align-items:center;transition:.2s;
+}
+.spec-item:hover{border-color:var(--line2);transform:translateX(4px)}
+.spec-item.active{border-color:var(--cyan);background:linear-gradient(100deg,rgba(0,229,255,.12),rgba(255,45,149,.07));box-shadow:0 0 0 3px rgba(0,229,255,.1)}
+.spec-ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.25rem;flex:0 0 auto;background:rgba(7,11,22,.6);border:1px solid var(--line2)}
+.spec-item b{display:block;font-size:.98rem}
+.spec-item small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
+.spec-detail{position:sticky;top:calc(var(--nav-h) + 22px)}
+.spec-detail-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;margin-bottom:16px}
+.spec-detail h3{font-size:1.5rem;margin-bottom:6px}
+.spec-detail p{color:var(--muted);font-size:.94rem}
+.skill-tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tag{padding:6px 11px;border-radius:8px;background:rgba(7,11,22,.6);border:1px solid var(--line2);font-family:var(--mono);font-size:.74rem;color:#cfe0ff}
+.meter{margin:14px 0}
+.meter-label{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-bottom:6px}
+.meter-track{height:8px;border-radius:99px;background:rgba(7,11,22,.7);border:1px solid var(--line);overflow:hidden}
+.meter-fill{height:100%;border-radius:99px;background:var(--grad);width:0;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.spec-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.meta-box{background:rgba(7,11,22,.5);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px}
+.meta-box span{display:block;font-size:.72rem;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+.meta-box b{font-size:.92rem;margin-top:3px;display:block}
+
+.lab{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{
+padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(16,26,49,.7);
+color:var(--muted);font-weight:700;font-size:.86rem;transition:.2s;
+}
+.tab:hover{color:var(--text);border-color:var(--line2)}
+.tab.active{color:#06101c;background:var(--grad);border-color:transparent;box-shadow:0 6px 22px rgba(0,229,255,.2)}
+.framework-info{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.fw-box{background:rgba(7,11,22,.5);border:1px solid var(--line);border-radius:var(--r-sm);padding:13px}
+.fw-box span{display:block;font-size:.7rem;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.fw-box b{font-size:.9rem}
+.code-panel{background:#060a14;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.code-head{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;background:rgba(22,34,61,.8);border-bottom:1px solid var(--line)}
+.code-head span{font-family:var(--mono);font-size:.74rem;color:var(--dim)}
+.copy-btn{background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.35);color:var(--cyan);border-radius:8px;padding:6px 11px;font-size:.74rem;font-weight:700;transition:.2s}
+.copy-btn:hover{background:rgba(0,229,255,.2)}
+pre{padding:18px;font-size:.78rem;line-height:1.75;color:#cfe0ff;overflow:auto;max-height:340px;white-space:pre-wrap;word-break:break-word}
+.sandbox{display:flex;flex-direction:column;gap:18px}
+.preview-stage{
+min-height:210px;border-radius:var(--r-md);border:1px dashed var(--line2);
+background:
+linear-gradient(rgba(38,55,92,.28) 1px,transparent 1px),
+linear-gradient(90deg,rgba(38,55,92,.28) 1px,transparent 1px),
+radial-gradient(70% 70% at 50% 40%,rgba(77,124,255,.14),transparent 70%);
+background-size:26px 26px,26px 26px,auto;
+display:grid;place-items:center;padding:26px;position:relative;
+}
+.preview-stage::after{content:"live preview";position:absolute;top:10px;left:12px;font-family:var(--mono);font-size:.66rem;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+.demo-btn{
+border:none;font-weight:800;display:inline-flex;align-items:center;gap:10px;
+transition:transform .15s,box-shadow .2s,filter .2s;position:relative;
+}
+.demo-btn:not(:disabled):hover{transform:translateY(-3px) scale(1.02)}
+.demo-btn:not(:disabled):active{transform:scale(.97)}
+.demo-btn:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.4)}
+.demo-badge{min-width:22px;height:22px;padding:0 7px;border-radius:99px;background:rgba(6,16,28,.35);display:grid;place-items:center;font-size:.72rem;font-weight:900}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.control{background:rgba(7,11,22,.5);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px}
+.control label{display:block;font-size:.74rem;color:var(--muted);margin-bottom:7px;font-weight:650}
+.control input[type=text],.control select{
+width:100%;background:rgba(11,17,34,.9);border:1px solid var(--line2);border-radius:8px;padding:8px 10px;font-size:.85rem;
+}
+.control input[type=text]:focus,.control select:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,229,255,.14)}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line2);background:rgba(22,34,61,.9);font-weight:900}
+.stepper button:hover{border-color:var(--cyan);color:var(--cyan)}
+.stepper output{flex:1;text-align:center;font-family:var(--mono);font-weight:800;color:var(--lime)}
+input[type=range]{width:100%;accent-color:var(--magenta);height:6px}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.switch{position:relative;width:46px;height:26px;flex:0 0 auto}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;cursor:pointer}
+.switch i{position:absolute;inset:0;border-radius:99px;background:rgba(38,55,92,.9);border:1px solid var(--line2);transition:.2s}
+.switch i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--dim);transition:.2s}
+.switch input:checked + i{background:linear-gradient(120deg,var(--cyan),var(--magenta));border-color:transparent}
+.switch input:checked + i::after{left:23px;background:#fff}
+.switch input:focus-visible + i{outline:3px solid var(--amber);outline-offset:2px}
+.control-actions{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}
+.mini-btn{padding:9px 14px;border-radius:10px;border:1px solid var(--line2);background:rgba(22,34,61,.9);font-size:.8rem;font-weight:700;transition:.2s}
+.mini-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.mini-btn.accent{background:linear-gradient(120deg,var(--lime),var(--cyan));color:#06101c;border-color:transparent}
+
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:26px}
+.flow-step{
+background:rgba(16,26,49,.72);border:1px solid var(--line);border-radius:var(--r-md);padding:18px 14px;text-align:center;
+cursor:pointer;transition:.2s;position:relative;
+}
+.flow-step:hover{transform:translateY(-4px);border-color:var(--line2)}
+.flow-step.active{border-color:var(--magenta);background:linear-gradient(150deg,rgba(255,45,149,.13),rgba(77,124,255,.08));box-shadow:0 0 0 3px rgba(255,45,149,.1)}
+.flow-num{width:30px;height:30px;border-radius:50%;background:var(--grad);color:#06101c;font-weight:900;display:grid;place-items:center;margin:0 auto 10px;font-size:.85rem}
+.flow-step b{display:block;font-size:.86rem;margin-bottom:4px}
+.flow-step small{color:var(--muted);font-size:.72rem;line-height:1.4;display:block}
+.flow-detail{margin-top:18px}
+.flow-detail .card{border-color:var(--line2)}
+.flow-detail h3{margin-bottom:8px}
+.flow-detail p{color:var(--muted);font-size:.92rem}
+.flow-code{margin-top:14px;background:#060a14;border:1px solid var(--line);border-radius:var(--r-sm);padding:14px;font-family:var(--mono);font-size:.76rem;color:var(--lime);overflow:auto;white-space:pre-wrap}
+
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.rung{
+background:rgba(16,26,49,.72);border:1px solid var(--line);border-radius:var(--r-md);padding:20px 16px;text-align:center;
+cursor:pointer;transition:.22s;position:relative;overflow:hidden;
+}
+.rung::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--grad);opacity:0;transition:.2s}
+.rung:hover{transform:translateY(-4px);border-color:var(--line2)}
+.rung.active{border-color:var(--amber);background:linear-gradient(160deg,rgba(255,176,32,.12),rgba(255,45,149,.06));box-shadow:0 0 0 3px rgba(255,176,32,.1)}
+.rung.active::before{opacity:1}
+.rung b{display:block;font-size:1.05rem;margin-bottom:4px}
+.rung small{color:var(--muted);font-size:.76rem}
+.rung .lvl{font-family:var(--mono);font-size:.68rem;color:var(--dim);letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:8px}
+.career-detail{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+.career-detail ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.career-detail li{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:#cfe0ff}
+.career-detail li::before{content:"▹";color:var(--lime);font-weight:900;flex:0 0 auto}
+.salary{background:rgba(7,11,22,.5);border:1px solid var(--line);border-radius:var(--r-md);padding:18px}
+.salary h4{font-size:.8rem;color:var(--dim);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px}
+.salary-band{height:14px;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--cyan),var(--lime),var(--amber),var(--magenta));position:relative;margin:16px 0 8px}
+.salary-marker{position:absolute;top:-6px;width:4px;height:26px;background:#fff;border-radius:4px;box-shadow:0 0 12px rgba(255,255,255,.7);transition:left .5s cubic-bezier(.2,.8,.2,1)}
+.salary-labels{display:flex;justify-content:space-between;font-size:.72rem;color:var(--dim);font-family:var(--mono)}
+.salary-value{font-size:1.6rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:14px}
+.salary-note{font-size:.76rem;color:var(--muted);margin-top:6px}
+
+.portfolio-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.idea-box{background:linear-gradient(150deg,rgba(163,255,18,.09),rgba(0,229,255,.06));border:1px solid rgba(163,255,18,.3);border-radius:var(--r-lg);padding:26px}
+.idea-box h3{font-size:1.35rem;margin:12px 0 8px}
+.idea-box p{color:var(--muted);font-size:.92rem;margin-bottom:16px}
+.idea-stack{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.checklist{display:flex;flex-direction:column;gap:11px}
+.check{display:flex;gap:12px;align-items:flex-start;background:rgba(7,11,22,.4);border:1px solid var(--line);border-radius:var(--r-sm);padding:13px}
+.check input{margin-top:4px;accent-color:var(--lime);width:17px;height:17px;flex:0 0 auto}
+.check b{display:block;font-size:.9rem}
+.check small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
+.check.done{border-color:rgba(46,229,157,.4);background:rgba(46,229,157,.06)}
+.check.done b{text-decoration:line-through;color:var(--muted)}
+
+.quiz-shell{max-width:820px;margin:0 auto}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.quiz-progress{flex:1;min-width:200px;height:8px;border-radius:99px;background:rgba(7,11,22,.7);border:1px solid var(--line);overflow:hidden}
+.quiz-progress i{display:block;height:100%;background:var(--grad);width:0;transition:width .4s}
+.quiz-count{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.quiz-card{min-height:380px}
+.quiz-q{font-size:1.3rem;font-weight:750;margin-bottom:20px;line-height:1.35}
+.quiz-options{display:flex;flex-direction:column;gap:11px}
+.quiz-opt{
+width:100%;text-align:left;padding:15px 18px;border-radius:var(--r-md);border:1px solid var(--line);
+background:rgba(16,26,49,.7);transition:.18s;display:flex;gap:12px;align-items:center;font-size:.94rem;
+}
+.quiz-opt:hover:not(:disabled){border-color:var(--cyan);background:rgba(0,229,255,.07);transform:translateX(4px)}
+.quiz-opt .key{width:26px;height:26px;border-radius:7px;background:rgba(7,11,22,.7);border:1px solid var(--line2);display:grid;place-items:center;font-family:var(--mono);font-size:.76rem;font-weight:800;flex:0 0 auto}
+.quiz-opt.correct{border-color:var(--green);background:rgba(46,229,157,.12)}
+.quiz-opt.correct .key{background:var(--green);color:#06101c;border-color:transparent}
+.quiz-opt.wrong{border-color:var(--red);background:rgba(255,71,87,.12)}
+.quiz-opt.wrong .key{background:var(--red);color:#fff;border-color:transparent}
+.quiz-opt:disabled{cursor:default}
+.quiz-explain{margin-top:18px;padding:15px;border-radius:var(--r-sm);border:1px solid var(--line2);background:rgba(77,124,255,.08);font-size:.88rem;color:#cfe0ff;display:none}
+.quiz-explain.show{display:block;animation:fadein .3s}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.quiz-actions{display:flex;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap}
+.quiz-result{text-align:center;padding:30px 10px}
+.result-score{font-size:4rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.result-msg{font-size:1.15rem;margin:14px 0 8px;font-weight:750}
+.result-sub{color:var(--muted);font-size:.92rem;max-width:520px;margin:0 auto 22px}
+
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:22px}
+.phase{display:flex;flex-direction:column;gap:12px}
+.phase-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.phase-num{width:38px;height:38px;border-radius:12px;background:var(--grad);color:#06101c;font-weight:900;display:grid;place-items:center;flex:0 0 auto}
+.phase-head b{font-size:1rem}
+.phase-head small{display:block;color:var(--muted);font-size:.76rem}
+.task{display:flex;gap:11px;align-items:flex-start;background:rgba(7,11,22,.42);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px;transition:.18s}
+.task:hover{border-color:var(--line2)}
+.task input{margin-top:3px;accent-color:var(--cyan);width:16px;height:16px;flex:0 0 auto}
+.task label{font-size:.85rem;cursor:pointer;line-height:1.45}
+.task.done{border-color:rgba(0,229,255,.35);background:rgba(0,229,255,.06)}
+.task.done label{color:var(--muted);text-decoration:line-through}
+.plan-summary{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.plan-bar{height:14px;border-radius:99px;background:rgba(7,11,22,.7);border:1px solid var(--line);overflow:hidden;margin-top:10px}
+.plan-bar i{display:block;height:100%;background:var(--grad);width:0;transition:width .5s}
+.plan-pct{font-size:2.2rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.plan-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+footer{border-top:1px solid var(--line);padding:44px 0 60px;background:rgba(7,11,22,.6)}
+.footer-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.footer-grid p{color:var(--muted);font-size:.86rem}
+.footer-links{display:flex;gap:16px;flex-wrap:wrap}
+.footer-links a{color:var(--muted);text-decoration:none;font-size:.84rem;transition:.2s}
+.footer-links a:hover{color:var(--cyan)}
+.to-top{
+position:fixed;right:22px;bottom:22px;width:50px;height:50px;border-radius:14px;border:1px solid var(--line2);
+background:rgba(16,26,49,.9);backdrop-filter:blur(10px);color:var(--text);font-size:1.2rem;z-index:90;
+opacity:0;visibility:hidden;transition:.25s;box-shadow:var(--shadow);
+}
+.to-top.show{opacity:1;visibility:visible}
+.to-top:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-3px)}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.toast{
+position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:200;
+background:rgba(16,26,49,.96);border:1px solid var(--cyan);border-radius:12px;padding:12px 20px;
+font-size:.86rem;font-weight:650;box-shadow:0 10px 40px rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:.25s;
+}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+
+@media(max-width:1024px){
+.hero-grid,.spec-layout,.lab,.career-detail,.portfolio-grid{grid-template-columns:1fr}
+.grid-3,.plan-grid{grid-template-columns:repeat(2,1fr)}
+.flow{grid-template-columns:repeat(3,1fr)}
+.ladder{grid-template-columns:repeat(2,1fr)}
+.spec-detail{position:static}
+}
+@media(max-width:760px){
+:root{--nav-h:66px}
+.menu-btn{display:grid;place-items:center}
+.nav-links{
+position:fixed;top:var(--nav-h);left:0;right:0;flex-direction:column;align-items:stretch;gap:6px;
+background:rgba(7,11,22,.97);backdrop-filter:blur(20px);padding:16px;
+border-bottom:1px solid var(--line2);transform:translateY(-130%);transition:transform .3s ease;
+}
+.nav-links.open{transform:translateY(0)}
+.nav-links a{padding:13px 16px;border-radius:12px}
+.nav-cta{margin:6px 0 0;text-align:center}
+.brand-text span{display:none}
+.grid-3,.grid-2,.plan-grid,.framework-info,.controls,.spec-meta{grid-template-columns:1fr}
+.flow{grid-template-columns:1fr 1fr}
+.ladder{grid-template-columns:1fr 1fr}
+.hero{min-height:auto;padding-top:40px}
+.hero-card{padding:18px}
+.terminal-body{font-size:.74rem;padding:14px}
+.plan-summary{grid-template-columns:1fr}
+.quiz-actions{flex-direction:column}
+.quiz-actions .btn{width:100%}
+section{padding:64px 0}
+}
+@media(max-width:420px){
+.flow,.ladder{grid-template-columns:1fr}
+.hero-stats{flex-direction:column}
+.stat{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+.reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="particles" id="particles"></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+<a class="brand" href="#hero" aria-label="Лекция 08, на главную">
+<span class="brand-mark">08</span>
+<span class="brand-text"><b>FRONTEND COURSE</b><span>Профессия и карьера</span></span>
+</a>
+<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Открыть меню"><span></span></button>
+<nav class="nav-links" id="navLinks" aria-label="Разделы лекции">
+<a href="#map">Карта</a>
+<a href="#frameworks">Фреймворки</a>
+<a href="#backend">Бэкенд</a>
+<a href="#career">Карьера</a>
+<a href="#portfolio">Портфолио</a>
+<a href="#quiz">Тест</a>
+<a class="nav-cta" href="#plan">План 90 дней</a>
+</nav>
+<div class="progress-line" id="progressLine"></div>
+</header>
+
+<main>
+<section class="hero" id="hero">
+<div class="wrap hero-grid">
+<div>
+<span class="eyebrow">Лекция 08 · Финальный модуль</span>
+<h1>Кем стать во <span class="grad-text">фронтенде</span> и как туда добраться</h1>
+<p class="lead">Вы уже умеете верстать, оживлять интерфейс, публиковать сайты и работать с API. Теперь разберёмся, как эти навыки складываются в профессию: какие бывают роли, зачем нужны фреймворки, что знать о бэкенде и как выстроить рост от Junior к Senior.</p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="#map">Начать лекцию <span aria-hidden="true">→</span></a>
+<a class="btn btn-ghost" href="#quiz">Проверить знания</a>
+</div>
+<div class="hero-stats">
+<div class="stat"><b>6</b><span>направлений роста</span></div>
+<div class="stat"><b>4</b><span>уровня карьеры</span></div>
+<div class="stat"><b>90</b><span>дней до портфолио</span></div>
+</div>
+</div>
+<div class="hero-card">
+<div class="terminal">
+<div class="terminal-bar">
+<span class="dot r"></span><span class="dot a"></span><span class="dot g"></span>
+<span class="terminal-title">career-path.js</span>
+</div>
+<div class="terminal-body" aria-label="Пример кода карьерного пути">
+<div class="tline"><span class="tc">// что дальше после основ?</span></div>
+<div class="tline"><span class="tk">const</span> <span class="tf">developer</span> = {</div>
+<div class="tline">&nbsp;&nbsp;foundation: [<span class="ts">'HTML'</span>, <span class="ts">'CSS'</span>, <span class="ts">'JS'</span>],</div>
+<div class="tline">&nbsp;&nbsp;next: <span class="ts">'framework + real projects'</span>,</div>
+<div class="tline">&nbsp;&nbsp;goal: <span class="ts">'уверенный Junior+'</span>,</div>
+<div class="tline">&nbsp;&nbsp;mindset: <span class="ts">'учиться каждый день'</span></div>
+<div class="tline">}; <span class="cursor"></span></div>
+</div>
+</div>
+<p class="hero-note"><b>Главная мысль:</b> фреймворки приходят и уходят, а сильная база HTML, CSS и JavaScript остаётся с вами навсегда.</p>
+</div>
+</div>
+</section>
+
+<section id="map">
+<div class="wrap">
+<div class="section-head reveal">
+<span class="eyebrow">01 · Карта профессии</span>
+<h2>Шесть дорог, которые начинаются с одной базы</h2>
+<p class="lead">Фронтенд — не одна должность, а целое семейство ролей. Выберите направление, чтобы увидеть навыки, задачи и типичный порог входа.</p>
+</div>
+<div class="spec-layout">
+<div class="spec-list reveal" id="specList" role="tablist" aria-label="Направления во фронтенде"></div>
+<article class="card spec-detail reveal" id="specDetail" aria-live="polite"></article>
+</div>
+</div>
+</section>
+
+<section id="frameworks">
+<div class="wrap">
+<div class="section-head reveal">
+<span class="eyebrow">02 · Лаборатория фреймворков</span>
+<h2>Один компонент — четыре способа мыслить</h2>
+<p class="lead">Фреймворк не заменяет JavaScript — он организует код: компоненты, состояние, повторное использование. Переключайте подход и меняйте параметры: превью и код обновляются мгновенно.</p>
+</div>
+<div class="lab">
+<div class="card reveal">
+<div class="tabs" id="fwTabs" role="tablist" aria-label="Фреймворки"></div>
+<div class="framework-info" id="fwInfo"></div>
+<div class="code-panel">
+<div class="code-head"><span id="codeFile">Button.jsx</span><button class="copy-btn" id="copyCode">Скопировать код</button></div>
+<pre id="codeOut" aria-live="polite"></pre>
+</div>
+</div>
+<div class="card sandbox reveal">
+<div class="preview-stage">
+<button class="demo-btn" id="demoBtn" type="button"></button>
+</div>
+<div class="controls" aria-label="Параметры компонента">
+<div class="control">
+<label for="labelInput">Текст кнопки</label>
+<input type="text" id="labelInput" value="Записаться" maxlength="28">
+</div>
+<div class="control">
+<label for="countOut">Счётчик уведомлений</label>
+<div class="stepper">
+<button type="button" id="countMinus" aria-label="Уменьшить счётчик">−</button>
+<output id="countOut">3</output>
+<button type="button" id="countPlus" aria-label="Увеличить счётчик">+</button>
+</div>
+</div>
+<div class="control">
+<label for="variantSelect">Вариант</label>
+<select id="variantSelect">
+<option value="primary">Primary · градиент</option>
+<option value="ghost">Ghost · прозрачная</option>
+<option value="danger">Danger · красная</option>
+<option value="success">Success · зелёная</option>
+</select>
+</div>
+<div class="control">
+<label for="sizeRange">Размер шрифта · <span id="sizeVal">16</span>px</label>
+<input type="range" id="sizeRange" min="12" max="24" value="16">
+</div>
+<div class="control">
+<label for="radiusRange">Скругление · <span id="radiusVal">12</span>px</label>
+<input type="range" id="radiusRange" min="0" max="28" value="12">
+</div>
+<div class="control">
+<label for="padRange">Плотность · <span id="padVal">14</span>px</label>
+<input type="range" id="padRange" min="8" max="24" value="14">
+</div>
+<div class="control toggle-row">
+<label for="badgeToggle" style="margin:0">Показывать бейдж</label>
+<span class="switch"><input type="checkbox" id="badgeToggle" checked><i></i></span>
+</div>
+<div class="control toggle-row">
+<label for="disabledToggle" style="margin:0">Disabled</label>
+<span class="switch"><input type="checkbox" id="disabledToggle"><i></i></span>
+</div>
+<div class="control toggle-row">
+<label for="glowToggle" style="margin:0">Свечение</label>
+<span class="switch"><input type="checkbox" id="glowToggle" checked><i></i></span>
+</div>
+<div class="control toggle-row">
+<label for="iconToggle" style="margin:0">Иконка</label>
+<span class="switch"><input type="checkbox" id="iconToggle" checked><i></i></span>
+</div>
+<div class="control-actions">
+<button class="mini-btn" id="resetSandbox" type="button">Сбросить</button>
+<button class="mini-btn" id="randomSandbox" type="button">Случайно</button>
+<button class="mini-btn accent" id="exportSandbox" type="button">Экспорт настроек</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="backend">
+<div class="wrap">
+<div class="section-head reveal">
+<span class="eyebrow">03 · Минимум о бэкенде</span>
+<h2>Что фронтендеру знать о серверной стороне</h2>
+<p class="lead">Не обязательно становиться бэкендером, но понимать путь данных — обязательно. Нажмите на шаг, чтобы увидеть, что происходит и какой код за это отвечает.</p>
+</div>
+<div class="flow reveal" id="flowSteps" role="tablist" aria-label="Путь запроса"></div>
+<div class="flow-detail reveal" id="flowDetail"></div>
+</div>
+</section>
+
+<section id="career">
+<div class="wrap">
+<div class="section-head reveal">
+<span class="eyebrow">04 · Карьерная лестница</span>
+<h2>Junior → Middle → Senior → Lead</h2>
+<p class="lead">Уровни отличаются не годами, а степенью самостоятельности и влияния на продукт. Выберите ступень, чтобы увидеть ожидания, навыки и ориентиры по доходу.</p>
+</div>
+<div class="ladder reveal" id="ladder" role="tablist" aria-label="Уровни карьеры"></div>
+<div class="career-detail reveal">
+<article class="card" id="careerCard" aria-live="polite"></article>
+<aside class="salary" aria-live="polite">
+<h4>Ориентир по доходу</h4>
+<div class="salary-band"><span class="salary-marker" id="salaryMarker"></span></div>
+<div class="salary-labels"><span>старт</span><span>рост</span><span>экспертиза</span></div>
+<div class="salary-value" id="salaryValue"></div>
+<p class="salary-note">Ориентиры условные и зависят от рынка, города, компании и результатов собеседования. Используйте их как карту, а не как обещание.</p>
+</aside>
+</div>
+</div>
+</section>
+
+<section id="portfolio">
+<div class="wrap">
+<div class="section-head reveal">
+<span class="eyebrow">05 · Портфолио</span>
+<h2>Не количество проектов, а качество решений</h2>
+<p class="lead">Работодателю важно увидеть, как вы думаете: структура кода, доступность, состояние загрузки и ошибок, живое демо и понятный README. Сгенерируйте идею и проверьте себя по чек-листу.</p>
+</div>
+<div class="portfolio-grid">
+<div class="idea-box reveal">
+<span class="badge lime">Генератор идей</span>
+<h3 id="ideaTitle">Дашборд привычек с фильтрами</h3>
+<p id="ideaDesc">Пользователь отмечает прогресс, фильтрует записи по неделям и видит статистику. Данные сохраняются в localStorage, есть пустое состояние и подтверждение удаления.</p>
+<div class="idea-stack" id="ideaStack"></div>
+<button class="btn btn-primary" id="newIdea" type="button">Новая идея <span aria-hidden="true">↻</span></button>
+</div>
+<div class="card reveal">
+<h3 style="margin-bottom:16px">Чек-лист сильного проекта</h3>
+<div class="checklist" id="portfolioChecklist"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="quiz">
+<div class="wrap">
+<div class="section-head reveal" style="text-align:center">
+<span class="eyebrow" style="justify-content:center">06 · Проверка знаний</span>
+<h2>Тест по курсу: 10 вопросов</h2>
+<p class="lead" style="margin-left:auto;margin-right:auto">Вопросы охватывают HTML, CSS, JavaScript, публикацию, доступность, API и карьеру. Отвечайте и сразу читайте объяснение.</p>
+</div>
+<div class="quiz-shell reveal">
+<div class="quiz-top">
+<span class="quiz-count" id="quizCount">Вопрос 1 / 10</span>
+<div class="quiz-progress"><i id="quizBar"></i></div>
+<span class="quiz-count" id="quizScore">Верно: 0</span>
+</div>
+<article class="card quiz-card" id="quizCard" aria-live="polite"></article>
+<div class="quiz-actions">
+<button class="btn btn-ghost" id="quizRestart" type="button">Начать заново</button>
+<button class="btn btn-primary" id="quizNext" type="button" disabled>Следующий вопрос →</button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="plan">
+<div class="wrap">
+<div class="section-head reveal">
+<span class="eyebrow">07 · План развития</span>
+<h2>90 дней до уверенного Junior</h2>
+<p class="lead">Реалистичный маршрут: углубить JavaScript, освоить сборку и первый фреймворк, собрать портфолио и подготовиться к собеседованиям. Отмечайте выполненное — прогресс сохраняется в браузере.</p>
+</div>
+<div class="plan-grid reveal" id="planGrid"></div>
+<div class="card plan-summary reveal">
+<div>
+<h3>Общий прогресс</h3>
+<p style="color:var(--muted);font-size:.88rem;margin-top:4px">Пройдено <span id="planDone">0</span> из <span id="planTotal">0</span> задач</p>
+<div class="plan-bar"><i id="planBar"></i></div>
+</div>
+<div style="text-align:right">
+<div class="plan-pct" id="planPct">0%</div>
+<div class="plan-actions" style="margin-top:12px;justify-content:flex-end">
+<button class="mini-btn" id="planReset" type="button">Сбросить</button>
+<button class="mini-btn accent" id="planExport" type="button">Скачать план</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap footer-grid">
+<div>
+<p><b style="color:var(--text)">Лекция 08 · Профессия фронтенд-разработчика</b></p>
+<p style="margin-top:6px">Интерактивный конспект: карта ролей, лаборатория компонентов, карьерная лестница, тест и план на 90 дней.</p>
+</div>
+<div class="footer-links">
+<a href="#hero">В начало</a>
+<a href="#frameworks">Лаборатория</a>
+<a href="#quiz">Тест</a>
+<a href="#plan">План</a>
+</div>
+</div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Прокрутить наверх">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
+const clamp=(n,min,max)=>Math.max(min,Math.min(n,max));
+
+const store={
+  get(key,fallback){
+    try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):fallback;}
+    catch(e){return fallback;}
+  },
+  set(key,value){
+    try{localStorage.setItem(key,JSON.stringify(value));}catch(e){}
+  }
+};
+
+/* ---------- Частицы фона ---------- */
+const particles=$("#particles");
+for(let i=0;i<26;i++){
+  const p=document.createElement("span");
+  p.className="particle";
+  p.style.left=Math.random()*100+"%";
+  p.style.animationDuration=(14+Math.random()*22)+"s";
+  p.style.animationDelay=(-Math.random()*30)+"s";
+  p.style.background=["var(--cyan)","var(--magenta)","var(--lime)","var(--blue)"][i%4];
+  p.style.opacity=(.25+Math.random()*.4).toFixed(2);
+  particles.appendChild(p);
+}
+
+/* ---------- Toast ---------- */
+const toast=$("#toast");let toastTimer;
+function showToast(msg){
+  toast.textContent=msg;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>toast.classList.remove("show"),2200);
+}
+
+/* ---------- Навигация ---------- */
+const menuBtn=$("#menuBtn"),navLinks=$("#navLinks"),progressLine=$("#progressLine"),toTop=$("#toTop");
+function closeMenu(){
+  navLinks.classList.remove("open");
+  menuBtn.setAttribute("aria-expanded","false");
+  menuBtn.setAttribute("aria-label","Открыть меню");
+}
+menuBtn.addEventListener("click",()=>{
+  const open=navLinks.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded",String(open));
+  menuBtn.setAttribute("aria-label",open?"Закрыть меню":"Открыть меню");
+});
+$$(".nav-links a").forEach(a=>a.addEventListener("click",closeMenu));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu();});
+
+const sections=$$("main section[id]");
+const navMap=new Map($$(".nav-links a").map(a=>[a.getAttribute("href").slice(1),a]));
+function onScroll(){
+  const y=window.scrollY;
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  progressLine.style.width=(h>0?(y/h)*100:0)+"%";
+  toTop.classList.toggle("show",y>600);
+  let current="";
+  for(const sec of sections){
+    if(y>=sec.offsetTop-140)current=sec.id;
+  }
+  navMap.forEach((a,id)=>a.classList.toggle("active",id===current));
+}
+window.addEventListener("scroll",onScroll,{passive:true});
+onScroll();
+toTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+
+/* ---------- Reveal ---------- */
+const revealEls=$$(".reveal");
+if("IntersectionObserver" in window){
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}
+    });
+  },{threshold:.12,rootMargin:"0px 0px -40px 0px"});
+  revealEls.forEach(el=>io.observe(el));
+}else{
+  revealEls.forEach(el=>el.classList.add("in"));
+}
+
+/* ==========================================================
+   01 · КАРТА ПРОФЕССИИ
+   ========================================================== */
+const specs=[
+  {
+    id:"layout",icon:"🎨",name:"Верстальщик",short:"HTML, CSS, pixel perfect",
+    badge:"Низкий порог",badgeCls:"cyan",
+    desc:"Превращает макеты в аккуратные адаптивные интерфейсы. Отвечает за кроссбраузерность, семантику и доступность.",
+    tasks:["Вёрстка по макету Figma","Адаптивные сетки и брейкпоинты","Семантика и доступность","CSS-анимации и переходы"],
+    skills:["HTML","CSS","Flexbox","Grid","SCSS","a11y"],
+    meters:[["Порог входа",30],["Спрос на рынке",72],["Путь к JavaScript",55]],
+    meta:[["Старт","2–3 месяца"],["Формат","Студия / фриланс"]]
+  },
+  {
+    id:"frontend",icon:"⚡",name:"Фронтенд-разработчик",short:"JavaScript + интерфейсы",
+    badge:"База профессии",badgeCls:"blue",
+    desc:"Оживляет страницы: события, DOM, работа с API, состояния загрузки и ошибок. Самый частый вход в профессию.",
+    tasks:["DOM и события","fetch и работа с API","Валидация форм","Состояние интерфейса"],
+    skills:["JavaScript","DOM","fetch","ES6+","Git","DevTools"],
+    meters:[["Порог входа",55],["Спрос на рынке",92],["Потолок роста",85]],
+    meta:[["Старт","4–6 месяцев"],["Формат","Продукт / аутсорс"]]
+  },
+  {
+    id:"framework",icon:"🧩",name:"React / Vue разработчик",short:"Компонентный подход",
+    badge:"Высокий спрос",badgeCls:"mag",
+    desc:"Строит интерфейсы из компонентов, управляет состоянием и роутингом. Работает в связке с дизайн-системой и командой.",
+    tasks:["Компоненты и props","Состояние и хуки","Роутинг и формы","Оптимизация ререндеров"],
+    skills:["React","Vue","Хуки","Router","State","TypeScript"],
+    meters:[["Порог входа",68],["Спрос на рынке",95],["Сложность",75]],
+    meta:[["Старт","6–9 месяцев"],["Формат","Продуктовые команды"]]
+  },
+  {
+    id:"fullstack",icon:"🛠",name:"Fullstack-разработчик",short:"Фронт + сервер",
+    badge:"Широкая зона",badgeCls:"amber",
+    desc:"Отвечает за фичу целиком: интерфейс, API, база данных, деплой. Ценится в стартапах и небольших командах.",
+    tasks:["REST / GraphQL API","Схемы БД и миграции","Аутентификация","Деплой и мониторинг"],
+    skills:["Node.js","Express","SQL","PostgreSQL","Docker","Auth"],
+    meters:[["Порог входа",80],["Спрос на рынке",88],["Универсальность",95]],
+    meta:[["Старт","9–12 месяцев"],["Формат","Стартапы, продукты"]]
+  },
+  {
+    id:"lead",icon:"🧭",name:"Тимлид / Tech Lead",short:"Люди и архитектура",
+    badge:"Уровень роста",badgeCls:"lime",
+    desc:"Отвечает за технические решения команды, качество кода, найм и развитие инженеров. Меньше кода — больше влияния.",
+    tasks:["Архитектурные решения","Code review и стандарты","Найм и менторство","Планирование и риски"],
+    skills:["Архитектура","Менторство","Code review","Процессы","Коммуникация"],
+    meters:[["Порог входа",92],["Влияние на продукт",95],["Доля кода",40]],
+    meta:[["Старт","3+ года"],["Формат","Продуктовые команды"]]
+  },
+  {
+    id:"mobile",icon:"📱",name:"Мобильный разработчик",short:"React Native / PWA",
+    badge:"Смежный трек",badgeCls:"red",
+    desc:"Переносит навыки фронтенда в мобильные приложения: общие компоненты, навигация, работа с нативными модулями.",
+    tasks:["Экраны и навигация","Работа с нативными API","Сборка и публикация","Офлайн-режим"],
+    skills:["React Native","Expo","PWA","Навигация","Push","Offline"],
+    meters:[["Порог входа",70],["Спрос на рынке",75],["Переиспользование JS",85]],
+    meta:[["Старт","6–9 месяцев"],["Формат","Мобильные команды"]]
+  }
+];
+
+const specList=$("#specList"),specDetail=$("#specDetail");
+
+specs.forEach(s=>{
+  const btn=document.createElement("button");
+  btn.type="button";
+  btn.className="spec-item";
+  btn.dataset.id=s.id;
+  btn.setAttribute("role","tab");
+  btn.setAttribute("aria-selected","false");
+  btn.innerHTML=`<span class="spec-ico" aria-hidden="true">${s.icon}</span>
+    <span><b>${s.name}</b><small>${s.short}</small></span>`;
+  btn.addEventListener("click",()=>renderSpec(s.id));
+  specList.appendChild(btn);
+});
+
+function renderSpec(id){
+  const s=specs.find(x=>x.id===id)||specs[0];
+  specList.querySelectorAll(".spec-item").forEach(b=>{
+    const on=b.dataset.id===s.id;
+    b.classList.toggle("active",on);
+    b.setAttribute("aria-selected",String(on));
+  });
+  specDetail.innerHTML=`
+    <div class="spec-detail-head">
+      <div>
+        <h3>${s.name}</h3>
+        <p>${s.desc}</p>
+      </div>
+      <span class="badge ${s.badgeCls}">${s.badge}</span>
+    </div>
+    <div class="skill-tags">${s.skills.map(t=>`<span class="tag">${t}</span>`).join("")}</div>
+    <div>
+      ${s.meters.map(([label,value])=>`
+        <div class="meter">
+          <div class="meter-label"><span>${label}</span><span>${value}%</span></div>
+          <div class="meter-track"><i class="meter-fill" data-w="${value}"></i></div>
+        </div>`).join("")}
+    </div>
+    <div class="spec-meta">
+      ${s.meta.map(([label,value])=>`<div class="meta-box"><span>${label}</span><b>${value}</b></div>`).join("")}
+    </div>
+    <div class="skill-tags" style="margin-bottom:0">
+      ${s.tasks.map(t=>`<span class="tag">${t}</span>`).join("")}
+    </div>`;
+  requestAnimationFrame(()=>{
+    specDetail.querySelectorAll(".meter-fill").forEach(f=>{
+      f.style.width=(f.dataset.w||0)+"%";
+    });
+  });
+}
+renderSpec(specs[0].id);
+
+/* ==========================================================
+   02 · ЛАБОРАТОРИЯ ФРЕЙМВОРКОВ
+   ========================================================== */
+const defaults={
+  label:"Записаться",count:3,variant:"primary",
+  size:16,radius:12,pad:14,
+  badge:true,disabled:false,glow:true,icon:true,
+  fw:"react"
+};
+const sandbox=Object.assign({},defaults);
+
+const variants={
+  primary:{bg:"linear-gradient(120deg,#00e5ff,#4d7cff 45%,#ff2d95)",color:"#06101c",border:"1px solid transparent",glow:"0 0 26px rgba(0,229,255,.45)"},
+  ghost:{bg:"rgba(22,34,61,.75)",color:"#eef3ff",border:"1px solid #33487a",glow:"0 0 22px rgba(77,124,255,.35)"},
+  danger:{bg:"linear-gradient(120deg,#ff4757,#ff2d95)",color:"#ffffff",border:"1px solid transparent",glow:"0 0 26px rgba(255,71,87,.45)"},
+  success:{bg:"linear-gradient(120deg,#2ee59d,#a3ff12)",color:"#06101c",border:"1px solid transparent",glow:"0 0 26px rgba(46,229,157,.45)"}
+};
+
+const demoBtn=$("#demoBtn");
+
+function renderPreview(){
+  const v=variants[sandbox.variant]||variants.primary;
+  demoBtn.innerHTML="";
+  demoBtn.disabled=!!sandbox.disabled;
+  demoBtn.style.background=v.bg;
+  demoBtn.style.color=v.color;
+  demoBtn.style.border=v.border;
+  demoBtn.style.boxShadow=sandbox.glow?v.glow:"none";
+  demoBtn.style.fontSize=sandbox.size+"px";
+  demoBtn.style.borderRadius=sandbox.radius+"px";
+  demoBtn.style.padding=sandbox.pad+"px "+Math.round(sandbox.pad*1.7)+"px";
+
+  if(sandbox.icon){
+    const ico=document.createElement("span");
+    ico.textContent="🚀";
+    ico.setAttribute("aria-hidden","true");
+    demoBtn.appendChild(ico);
+  }
+  const txt=document.createElement("span");
+  txt.textContent=sandbox.label||"Кнопка";
+  demoBtn.appendChild(txt);
+
+  if(sandbox.badge){
+    const b=document.createElement("span");
+    b.className="demo-badge";
+    b.textContent=sandbox.count;
+    demoBtn.appendChild(b);
+  }
+}
+
+const frameworks=[
+  {id:"react",name:"React",file:"Button.jsx",info:[["Версия","18.x"],["Модель","Декларативный UI"],["Состояние","useState"],["Экосистема","Огромная"]]},
+  {id:"vue",name:"Vue",file:"Button.vue",info:[["Версия","3.x"],["Модель","Прогрессивный"],["Состояние","ref / reactive"],["Экосистема","Официальная"]]},
+  {id:"svelte",name:"Svelte",file:"Button.svelte",info:[["Версия","5.x"],["Модель","Компилируемый"],["Состояние","let"],["Экосистема","Компактная"]]},
+  {id:"vanilla",name:"Vanilla JS",file:"button.js",info:[["Версия","ES2024"],["Модель","Без зависимостей"],["Состояние","Объект"],["Экосистема","Стандарт"]]}
+];
+
+function styleBlock(){
+  const parts=[
+    `fontSize: "${sandbox.size}px"`,
+    `borderRadius: "${sandbox.radius}px"`,
+    `padding: "${sandbox.pad}px ${Math.round(sandbox.pad*1.7)}px"`
+  ];
+  if(sandbox.glow)parts.push(`boxShadow: "${variants[sandbox.variant].glow}"`);
+  return parts;
+}
+
+function reactCode(){
+  const s=sandbox;
+  const style=styleBlock().map(p=>"        "+p).join(",\n");
+  return `import { useState } from "react";
+
+const LABEL = "${s.label || "Кнопка"}";
+const COUNT = ${s.count};
+
+export default function Button() {
+  const [clicks, setClicks] = useState(0);
+
+  return (
+    <button
+      className="btn btn--${s.variant}"
+      style={{
+${style}
+      }}
+      ${s.disabled ? "disabled\n      " : ""}onClick={() => setClicks((c) => c + 1)}
+    >
+      ${s.icon ? '<span aria-hidden="true">🚀</span> ' : ""}{LABEL}
+      ${s.badge ? '<span className="badge">{COUNT}</span>' : ""}
+    </button>
+  );
+}`;
+}
+
+function vueCode(){
+  const s=sandbox;
+  const style=styleBlock().map(p=>p.replace(/"/g,"'")).join(", ");
+  return `<script setup>
+import { ref } from "vue";
+
+defineProps({
+  label: { type: String, default: "${s.label || "Кнопка"}" },
+  count: { type: Number, default: ${s.count} }
+});
+
+const clicks = ref(0);
+<\/script>
+
+<template>
+  <button
+    class="btn btn--${s.variant}"
+    :style="{ ${style} }"
+    ${s.disabled ? 'disabled\n    ' : ''}@click="clicks++"
+  >
+    ${s.icon ? '<span aria-hidden="true">🚀</span> ' : ""}{{ label }}
+    ${s.badge ? '<span v-if="count > 0" class="badge">{{ count }}</span>' : ""}
+  </button>
+</template>`;
+}
+
+function svelteCode(){
+  const s=sandbox;
+  const style=styleBlock().map(p=>{
+    const [k,v]=p.split(": ");
+    return k.replace(/[A-Z]/g,m=>"-"+m.toLowerCase())+": "+v.replace(/"/g,"");
+  }).join("; ");
+  return `<script>
+  export let label = "${s.label || "Кнопка"}";
+  export let count = ${s.count};
+  let clicks = 0;
+<\/script>
+
+<button
+  class="btn btn--${s.variant}"
+  style="${style}"
+  ${s.disabled ? 'disabled\n  ' : ''}on:click={() => clicks++}
+>
+  ${s.icon ? '<span aria-hidden="true">🚀</span> ' : ""}{label}
+  ${s.badge ? '{#if count > 0}<span class="badge">{count}</span>{/if}' : ""}
+</button>`;
+}
+
+function vanillaCode(){
+  const s=sandbox;
+  const style=styleBlock().map(p=>{
+    const [k,v]=p.split(": ");
+    return k.replace(/[A-Z]/g,m=>"-"+m.toLowerCase())+": "+v.replace(/"/g,"");
+  }).join("; ");
+  return `const state = {
+  label: "${s.label || "Кнопка"}",
+  count: ${s.count},
+  clicks: 0
+};
+
+function createButton() {
+  const btn = document.createElement("button");
+  btn.className = "btn btn--${s.variant}";
+  btn.style.cssText = "${style}";
+  ${s.disabled ? "btn.disabled = true;" : ""}
+
+  const parts = [];
+  ${s.icon ? 'parts.push(\'<span aria-hidden="true">🚀</span>\');' : ""}
+  parts.push("<span>" + state.label + "</span>");
+  ${s.badge ? 'if (state.count > 0) parts.push(\'<span class="badge">\' + state.count + "</span>");' : ""}
+
+  btn.innerHTML = parts.join("");
+  btn.addEventListener("click", () => {
+    state.clicks += 1;
+    console.log("clicks:", state.clicks);
+  });
+  return btn;
+}
+
+document.body.appendChild(createButton());`;
+}
+
+const fwTabs=$("#fwTabs"),fwInfo=$("#fwInfo"),codeFile=$("#codeFile"),codeOut=$("#codeOut");
+
+frameworks.forEach(f=>{
+  const t=document.createElement("button");
+  t.type="button";
+  t.className="tab";
+  t.dataset.id=f.id;
+  t.setAttribute("role","tab");
+  t.setAttribute("aria-selected","false");
+  t.textContent=f.name;
+  t.addEventListener("click",()=>selectFramework(f.id));
+  fwTabs.appendChild(t);
+});
+
+const codeBuilders={react:reactCode,vue:vueCode,svelte:svelteCode,vanilla:vanillaCode};
+
+function selectFramework(id){
+  sandbox.fw=id;
+  fwTabs.querySelectorAll(".tab").forEach(t=>{
+    const on=t.dataset.id===id;
+    t.classList.toggle("active",on);
+    t.setAttribute("aria-selected",String(on));
+  });
+  const fw=frameworks.find(f=>f.id===id)||frameworks[0];
+  fwInfo.innerHTML=fw.info.map(([k,v])=>`<div class="fw-box"><span>${k}</span><b>${v}</b></div>`).join("");
+  codeFile.textContent=fw.file;
+  codeOut.textContent=(codeBuilders[id]||reactCode)();
+}
+
+/* --- контролы песочницы --- */
+const labelInput=$("#labelInput"),countOut=$("#countOut"),countMinus=$("#countMinus"),countPlus=$("#countPlus");
+const variantSelect=$("#variantSelect"),sizeRange=$("#sizeRange"),sizeVal=$("#sizeVal");
+const radiusRange=$("#radiusRange"),radiusVal=$("#radiusVal"),padRange=$("#padRange"),padVal=$("#padVal");
+const badgeToggle=$("#badgeToggle"),disabledToggle=$("#disabledToggle"),glowToggle=$("#glowToggle"),iconToggle=$("#iconToggle");
+
+function syncControls(){
+  labelInput.value=sandbox.label;
+  countOut.textContent=sandbox.count;
+  variantSelect.value=sandbox.variant;
+  sizeRange.value=sandbox.size;sizeVal.textContent=sandbox.size;
+  radiusRange.value=sandbox.radius;radiusVal.textContent=sandbox.radius;
+  padRange.value=sandbox.pad;padVal.textContent=sandbox.pad;
+  badgeToggle.checked=sandbox.badge;
+  disabledToggle.checked=sandbox.disabled;
+  glowToggle.checked=sandbox.glow;
+  iconToggle.checked=sandbox.icon;
+}
+
+function refresh(){
+  renderPreview();
+  codeOut.textContent=(codeBuilders[sandbox.fw]||reactCode)();
+}
+
+labelInput.addEventListener("input",e=>{
+  sandbox.label=e.target.value;
+  refresh();
+});
+countMinus.addEventListener("click",()=>{
+  sandbox.count=clamp(sandbox.count-1,0,99);
+  countOut.textContent=sandbox.count;
+  refresh();
+});
+countPlus.addEventListener("click",()=>{
+  sandbox.count=clamp(sandbox.count+1,0,99);
+  countOut.textContent=sandbox.count;
+  refresh();
+});
+variantSelect.addEventListener("change",e=>{sandbox.variant=e.target.value;refresh();});
+sizeRange.addEventListener("input",e=>{
+  sandbox.size=+e.target.value;sizeVal.textContent=sandbox.size;refresh();
+});
+radiusRange.addEventListener("input",e=>{
+  sandbox.radius=+e.target.value;radiusVal.textContent=sandbox.radius;refresh();
+});
+padRange.addEventListener("input",e=>{
+  sandbox.pad=+e.target.value;padVal.textContent=sandbox.pad;refresh();
+});
+[["badge","badgeToggle"],["disabled","disabledToggle"],["glow","glowToggle"],["icon","iconToggle"]]
+.forEach(([key,el])=>{
+  $("#"+el).addEventListener("change",e=>{sandbox[key]=e.target.checked;refresh();});
+});
+
+$("#resetSandbox").addEventListener("click",()=>{
+  Object.assign(sandbox,defaults);
+  syncControls();
+  refresh();
+  showToast("Настройки сброшены");
+});
+
+$("#randomSandbox").addEventListener("click",()=>{
+  const keys=Object.keys(variants);
+  const labels=["Записаться","Купить","Подписаться","Попробовать","В корзину","Начать"];
+  sandbox.label=labels[Math.floor(Math.random()*labels.length)];
+  sandbox.count=Math.floor(Math.random()*12);
+  sandbox.variant=keys[Math.floor(Math.random()*keys.length)];
+  sandbox.size=12+Math.floor(Math.random()*13);
+  sandbox.radius=Math.floor(Math.random()*29);
+  sandbox.pad=8+Math.floor(Math.random()*17);
+  sandbox.badge=Math.random()>.3;
+  sandbox.disabled=Math.random()>.85;
+  sandbox.glow=Math.random()>.3;
+  sandbox.icon=Math.random()>.35;
+  syncControls();
+  refresh();
+  showToast("Случайная конфигурация");
+});
+
+$("#exportSandbox").addEventListener("click",()=>{
+  const json=JSON.stringify({
+    framework:sandbox.fw,
+    props:{
+      label:sandbox.label,
+      count:sandbox.count,
+      variant:sandbox.variant,
+      fontSize:sandbox.size,
+      borderRadius:sandbox.radius,
+      padding:sandbox.pad,
+      badge:sandbox.badge,
+      disabled:sandbox.disabled,
+      glow:sandbox.glow,
+      icon:sandbox.icon
+    }
+  },null,2);
+  copyText(json).then(ok=>showToast(ok?"Настройки скопированы в буфер":"Не удалось скопировать"));
+});
+
+$("#copyCode").addEventListener("click",()=>{
+  copyText(codeOut.textContent).then(ok=>showToast(ok?"Код скопирован":"Не удалось скопировать"));
+});
+
+function copyText(text){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(text).then(()=>true).catch(()=>fallbackCopy(text));
+  }
+  return Promise.resolve(fallbackCopy(text));
+}
+function fallbackCopy(text){
+  try{
+    const ta=document.createElement("textarea");
+    ta.value=text;
+    ta.style.position="fixed";
+    ta.style.opacity="0";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok=document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
+  }catch(e){return false;}
+}
+
+syncControls();
+selectFramework("react");
+renderPreview();
+
+/* ==========================================================
+   03 · ПУТЬ ЗАПРОСА
+   ========================================================== */
+const flowSteps=[
+  {
+    title:"Браузер",short:"DNS и соединение",
+    text:"Браузер разбирает URL, находит IP-адрес сервера через DNS и открывает защищённое соединение. Только после этого уходит сам запрос.",
+    code:`// что происходит до запроса
+location.href = "https://api.site.dev/habits";
+// 1. DNS: api.site.dev → 203.0.113.42
+// 2. TCP + TLS handshake
+// 3. Только теперь отправляется HTTP-запрос`
+  },
+  {
+    title:"HTTP-запрос",short:"метод, путь, заголовки",
+    text:"Фронтенд формирует запрос: метод, адрес, заголовки и тело. Именно здесь появляются токены авторизации, тип контента и параметры фильтрации.",
+    code:`const res = await fetch("/api/habits?week=3", {
+  method: "GET",
+  headers: {
+    "Accept": "application/json",
+    "Authorization": "Bearer " + token
+  }
+});`
+  },
+  {
+    title:"Сервер / API",short:"маршрут и валидация",
+    text:"Сервер принимает запрос, проверяет права и данные, вызывает бизнес-логику. Здесь же решается, что делать при ошибке: 400, 401, 404 или 500.",
+    code:`app.get("/api/habits", auth, async (req, res) => {
+  const week = Number(req.query.week);
+  if (Number.isNaN(week)) {
+    return res.status(400).json({ error: "bad week" });
+  }
+  const items = await db.habits.findByWeek(req.user.id, week);
+  res.json({ items });
+});`
+  },
+  {
+    title:"База данных",short:"запрос и индексы",
+    text:"Сервер обращается к базе: читает или записывает данные. Скорость ответа часто зависит именно от индексов и количества записей.",
+    code:`SELECT id, title, done, created_at
+FROM habits
+WHERE user_id = $1
+  AND created_at >= $2
+ORDER BY created_at DESC
+LIMIT 50;`
+  },
+  {
+    title:"Ответ и рендер",short:"JSON → DOM",
+    text:"Браузер получает JSON, фронтенд проверяет статус, обрабатывает ошибки и обновляет интерфейс. Здесь важны состояния загрузки, пустого списка и сбоя.",
+    code:`if (!res.ok) {
+  renderError("Не удалось загрузить привычки");
+  return;
+}
+const { items } = await res.json();
+renderList(items); // loading → data | empty | error`
+  }
+];
+
+const flowStepsEl=$("#flowSteps"),flowDetail=$("#flowDetail");
+
+flowSteps.forEach((s,i)=>{
+  const b=document.createElement("button");
+  b.type="button";
+  b.className="flow-step";
+  b.setAttribute("role","tab");
+  b.setAttribute("aria-selected","false");
+  b.innerHTML=`<span class="flow-num">${i+1}</span><b>${s.title}</b><small>${s.short}</small>`;
+  b.addEventListener("click",()=>renderFlow(i));
+  flowStepsEl.appendChild(b);
+});
+
+function renderFlow(i){
+  const step=flowSteps[i];
+  flowStepsEl.querySelectorAll(".flow-step").forEach((b,idx)=>{
+    const on=idx===i;
+    b.classList.toggle("active",on);
+    b.setAttribute("aria-selected",String(on));
+  });
+  flowDetail.innerHTML=`
+    <div class="card">
+      <span class="badge blue">Шаг ${i+1} из ${flowSteps.length}</span>
+      <h3 style="margin-top:12px">${step.title}</h3>
+      <p>${step.text}</p>
+      <div class="flow-code">${escapeHtml(step.code)}</div>
+    </div>`;
+}
+renderFlow(0);
+
+function escapeHtml(str){
+  return String(str)
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;");
+}
+
+/* ==========================================================
+   04 · КАРЬЕРНАЯ ЛЕСТНИЦА
+   ========================================================== */
+const careers=[
+  {
+    id:"junior",name:"Junior",lvl:"LEVEL 01",short:"Учится на практике",
+    badge:"Старт",badgeCls:"cyan",
+    desc:"Выполняет понятные задачи по чёткому описанию, задаёт вопросы и учится на code review.",
+    list:[
+      "Верстает и оживляет готовые макеты",
+      "Понимает основы JS, DOM и Git",
+      "Работает по инструкции, не стесняется спрашивать",
+      "Пишет код, который проходит review с правками"
+    ],
+    salary:"60–100 тыс. ₽",pos:10
+  },
+  {
+    id:"middle",name:"Middle",lvl:"LEVEL 02",short:"Решает сам",
+    badge:"Самостоятельность",badgeCls:"blue",
+    desc:"Берёт задачу целиком: от уточнения требований до релиза. Понимает компромиссы и оценивает сроки.",
+    list:[
+      "Самостоятельно декомпозирует задачи",
+      "Уверенно работает с фреймворком и API",
+      "Пишет поддерживаемый код и тесты",
+      "Замечает краевые случаи и ошибки заранее"
+    ],
+    salary:"120–200 тыс. ₽",pos:38
+  },
+  {
+    id:"senior",name:"Senior",lvl:"LEVEL 03",short:"Отвечает за решение",
+    badge:"Экспертиза",badgeCls:"amber",
+    desc:"Выбирает техническое решение, видит последствия на месяцы вперёд и помогает расти коллегам.",
+    list:[
+      "Проектирует архитектуру фронтенда",
+      "Оценивает риски и стоимость решений",
+      "Проводит глубокое code review и менторит",
+      "Отвечает за производительность и надёжность"
+    ],
+    salary:"220–350 тыс. ₽",pos:68
+  },
+  {
+    id:"lead",name:"Lead",lvl:"LEVEL 04",short:"Люди и стратегия",
+    badge:"Влияние",badgeCls:"lime",
+    desc:"Определяет техническую стратегию команды, отвечает за найм, процессы и качество продукта в целом.",
+    list:[
+      "Формирует техническую стратегию",
+      "Отвечает за найм и развитие команды",
+      "Согласует решения с продуктом и бизнесом",
+      "Балансирует скорость и качество"
+    ],
+    salary:"300–450+ тыс. ₽",pos:92
+  }
+];
+
+const ladder=$("#ladder"),careerCard=$("#careerCard"),salaryMarker=$("#salaryMarker"),salaryValue=$("#salaryValue");
+
+careers.forEach(c=>{
+  const b=document.createElement("button");
+  b.type="button";
+  b.className="rung";
+  b.setAttribute("role","tab");
+  b.setAttribute("aria-selected","false");
+  b.innerHTML=`<span class="lvl">${c.lvl}</span><b>${c.name}</b><small>${c.short}</small>`;
+  b.addEventListener("click",()=>renderCareer(c.id));
+  ladder.appendChild(b);
+});
+
+function renderCareer(id){
+  const c=careers.find(x=>x.id===id)||careers[0];
+  ladder.querySelectorAll(".rung").forEach((b,idx)=>{
+    const on=careers[idx].id===c.id;
+    b.classList.toggle("active",on);
+    b.setAttribute("aria-selected",String(on));
+  });
+  careerCard.innerHTML=`
+    <span class="badge ${c.badgeCls}">${c.badge}</span>
+    <h3 style="margin-top:12px">${c.name}</h3>
+    <p style="color:var(--muted);font-size:.92rem;margin-top:8px">${c.desc}</p>
+    <ul>${c.list.map(item=>`<li>${item}</li>`).join("")}</ul>`;
+  salaryMarker.style.left=c.pos+"%";
+  salaryValue.textContent=c.salary;
+}
+renderCareer("junior");
+
+/* ==========================================================
+   05 · ПОРТФОЛИО
+   ========================================================== */
+const ideas=[
+  {
+    title:"Дашборд привычек с фильтрами",
+    desc:"Пользователь отмечает прогресс, фильтрует записи по неделям и видит статистику. Данные сохраняются в localStorage, есть пустое состояние и подтверждение удаления.",
+    stack:["JavaScript","localStorage","Chart","CSS Grid"]
+  },
+  {
+    title:"Поиск по API с дебаунсом",
+    desc:"Живой поиск по внешнему API: debounce, отмена устаревших запросов через AbortController, состояния загрузки, пустого результата и ошибки сети.",
+    stack:["fetch","AbortController","debounce","a11y"]
+  },
+  {
+    title:"Трекер расходов с формой",
+    desc:"Добавление и редактирование трат, категории, фильтры по месяцу, сумма за период. Валидация формы с понятными сообщениями об ошибках.",
+    stack:["Forms","Валидация","Array methods","localStorage"]
+  },
+  {
+    title:"Каталог фильмов с пагинацией",
+    desc:"Карточки фильмов из открытого API, поиск, сортировка, пагинация и страница деталей. Скелетоны загрузки вместо пустого экрана.",
+    stack:["API","Router","Pagination","Skeleton"]
+  },
+  {
+    title:"Канбан-доска с drag & drop",
+    desc:"Три колонки, перетаскивание карточек, сохранение порядка, клавиатурная альтернатива перетаскиванию и корректные aria-атрибуты.",
+    stack:["Drag & Drop","Pointer events","Keyboard","Состояние"]
+  },
+  {
+    title:"Конвертер валют с офлайном",
+    desc:"Курсы из API, кэширование последних значений, работа без сети, Service Worker и понятный индикатор актуальности данных.",
+    stack:["Service Worker","Cache API","fetch","PWA"]
+  }
+];
+
+const ideaTitle=$("#ideaTitle"),ideaDesc=$("#ideaDesc"),ideaStack=$("#ideaStack");
+let ideaIndex=0;
+
+function renderIdea(){
+  const idea=ideas[ideaIndex];
+  ideaTitle.textContent=idea.title;
+  ideaDesc.textContent=idea.desc;
+  ideaStack.innerHTML=idea.stack.map(t=>`<span class="tag">${t}</span>`).join("");
+}
+$("#newIdea").addEventListener("click",()=>{
+  ideaIndex=(ideaIndex+1)%ideas.length;
+  renderIdea();
+  showToast("Новая идея для портфолио");
+});
+renderIdea();
+
+const checklistItems=[
+  ["Живое демо по ссылке","Деплой на GitHub Pages, Netlify или Vercel"],
+  ["Понятный README","Что делает проект, стек, как запустить локально"],
+  ["Адаптивность","Проверено на 360, 768 и 1440 px"],
+  ["Доступность","Семантика, alt, фокус, контраст, клавиатура"],
+  ["Состояния интерфейса","Загрузка, пустой список, ошибка — не только успех"],
+  ["Чистая история коммитов","Осмысленные сообщения, без «fix» и «update»"]
+];
+
+const checklistEl=$("#portfolioChecklist");
+const checklistState=store.get("lecture08.checklist",[]);
+
+checklistItems.forEach(([title,sub],i)=>{
+  const wrap=document.createElement("label");
+  wrap.className="check";
+  wrap.innerHTML=`<input type="checkbox" ${checklistState[i]?"checked":""}>
+    <span><b>${title}</b><small>${sub}</small></span>`;
+  const input=wrap.querySelector("input");
+  wrap.classList.toggle("done",!!checklistState[i]);
+  input.addEventListener("change",()=>{
+    checklistState[i]=input.checked;
+    wrap.classList.toggle("done",input.checked);
+    store.set("lecture08.checklist",checklistState);
+  });
+  checklistEl.appendChild(wrap);
+});
+
+/* ==========================================================
+   06 · ТЕСТ
+   ========================================================== */
+const quiz=[
+  {
+    q:"Какой атрибут делает изображение понятным для скринридера?",
+    options:["src","alt","title","data-src"],
+    correct:1,
+    explain:"alt описывает смысл изображения. Если картинка декоративная — alt=\"\" и aria-hidden, чтобы скринридер её пропустил."
+  },
+  {
+    q:"Что делает `justify-content` во Flexbox?",
+    options:["Выравнивает по поперечной оси","Выравнивает по главной оси","Задаёт отступы внутри","Меняет порядок элементов"],
+    correct:1,
+    explain:"justify-content распределяет элементы вдоль главной оси. Поперечную ось контролирует align-items."
+  },
+  {
+    q:"Какой результат у выражения `typeof null`?",
+    options:["\"null\"","\"undefined\"","\"object\"","Выбрасывает ошибку"],
+    correct:2,
+    explain:"Историческая особенность JavaScript: typeof null возвращает \"object\". Проверять null нужно через === null."
+  },
+  {
+    q:"Чем `===` отличается от `==`?",
+    options:["Ничем","=== сравнивает без приведения типов","=== сравнивает только числа","== строже"],
+    correct:1,
+    explain:"=== сравнивает значение и тип без приведения. \"1\" == 1 вернёт true, а \"1\" === 1 — false."
+  },
+  {
+    q:"Где можно безопасно хранить секретный API-ключ в статическом сайте?",
+    options:["В отдельном JS-файле","В переменной окружения на клиенте","Нигде на клиенте — только на сервере","В localStorage"],
+    correct:2,
+    explain:"Всё, что попало в браузер, доступно пользователю. Секретный ключ должен жить на сервере или в serverless-функции."
+  },
+  {
+    q:"Что такое семантическая вёрстка?",
+    options:["Вёрстка только через div","Использование тегов по смыслу","Вёрстка без CSS","Вёрстка только на Grid"],
+    correct:1,
+    explain:"header, nav, main, article, footer описывают роль блока — это помогает скринридерам, поисковикам и вам самим."
+  },
+  {
+    q:"Какой HTTP-метод обычно используют для создания ресурса?",
+    options:["GET","POST","HEAD","OPTIONS"],
+    correct:1,
+    explain:"POST отправляет данные на сервер и создаёт ресурс. GET предназначен для чтения и не должен менять состояние."
+  },
+  {
+    q:"Что делает `event.preventDefault()`?",
+    options:["Останавливает всплытие","Отменяет стандартное поведение","Удаляет обработчик","Очищает форму"],
+    correct:1,
+    explain:"preventDefault отменяет действие браузера по умолчанию — например, отправку формы или переход по ссылке."
+  },
+  {
+    q:"Что означает SSR?",
+    options:["Стилизация через сервер","Рендеринг страницы на сервере","Сжатие ответа","Кэш браузера"],
+    correct:1,
+    explain:"Server-Side Rendering — HTML собирается на сервере. Это ускоряет первую отрисовку и помогает SEO."
+  },
+  {
+    q:"Какое поведение типично для Middle?",
+    options:["Работает только по инструкции","Решает типовые задачи самостоятельно","Отвечает за найм команды","Только верстает макеты"],
+    correct:1,
+    explain:"Middle отличается самостоятельностью: берёт задачу целиком, оценивает сроки и сам находит краевые случаи."
+  }
+];
+
+const quizCard=$("#quizCard"),quizCount=$("#quizCount"),quizScoreEl=$("#quizScore"),
+      quizBar=$("#quizBar"),quizNext=$("#quizNext"),quizRestart=$("#quizRestart");
+
+let qIndex=0,qScore=0,qLocked=false;
+
+function renderQuiz(){
+  if(qIndex>=quiz.length){renderQuizResult();return;}
+  qLocked=false;
+  quizNext.disabled=true;
+  quizCount.textContent=`Вопрос ${qIndex+1} / ${quiz.length}`;
+  quizScoreEl.textContent=`Верно: ${qScore}`;
+  quizBar.style.width=(qIndex/quiz.length*100)+"%";
+
+  const item=quiz[qIndex];
+  quizCard.innerHTML=`
+    <p class="quiz-q">${item.q}</p>
+    <div class="quiz-options" role="group" aria-label="Варианты ответа">
+      ${item.options.map((opt,i)=>`
+        <button type="button" class="quiz-opt" data-index="${i}">
+          <span class="key">${String.fromCharCode(65+i)}</span>
+          <span>${opt}</span>
+        </button>`).join("")}
+    </div>
+    <div class="quiz-explain" id="quizExplain"></div>`;
+
+  quizCard.querySelectorAll(".quiz-opt").forEach(btn=>{
+    btn.addEventListener("click",()=>answer(+btn.dataset.index));
+  });
+}
+
+function answer(index){
+  if(qLocked)return;
+  qLocked=true;
+  const item=quiz[qIndex];
+  const opts=quizCard.querySelectorAll(".quiz-opt");
+  opts.forEach((btn,i)=>{
+    btn.disabled=true;
+    if(i===item.correct)btn.classList.add("correct");
+    if(i===index && i!==item.correct)btn.classList.add("wrong");
+  });
+  if(index===item.correct)qScore++;
+  quizScoreEl.textContent=`Верно: ${qScore}`;
+  const ex=quizCard.querySelector("#quizExplain");
+  ex.textContent=item.explain;
+  ex.classList.add("show");
+  quizNext.disabled=false;
+  quizNext.textContent=qIndex===quiz.length-1?"Показать результат →":"Следующий вопрос →";
+}
+
+function renderQuizResult(){
+  quizBar.style.width="100%";
+  quizCount.textContent=`Вопрос ${quiz.length} / ${quiz.length}`;
+  quizScoreEl.textContent=`Верно: ${qScore}`;
+  quizNext.disabled=true;
+  const pct=Math.round(qScore/quiz.length*100);
+  let msg="Есть куда расти";
+  let sub="Перечитайте разделы про карту профессии и работу с API, затем пройдите тест снова.";
+  if(pct>=90){msg="Отличный результат!";sub="База уверенная: можно переходить к фреймворку и портфолио.";}
+  else if(pct>=70){msg="Хороший уровень";sub="Основы усвоены. Заполните пробелы в темах, где были ошибки.";}
+  else if(pct>=50){msg="Средний результат";sub="Вернитесь к разделам про JavaScript, доступность и API — и повторите тест.";}
+  quizCard.innerHTML=`
+    <div class="quiz-result">
+      <div class="result-score">${qScore}/${quiz.length}</div>
+      <p class="result-msg">${msg}</p>
+      <p class="result-sub">${sub}</p>
+      <div class="result-sub" style="margin-bottom:0">Правильных ответов: <b style="color:var(--lime)">${pct}%</b></div>
+    </div>`;
+}
+
+quizNext.addEventListener("click",()=>{
+  if(qIndex>=quiz.length)return;
+  qIndex++;
+  renderQuiz();
+});
+quizRestart.addEventListener("click",()=>{
+  qIndex=0;qScore=0;
+  quizNext.textContent="Следующий вопрос →";
+  renderQuiz();
+});
+renderQuiz();
+
+/* ==========================================================
+   07 · ПЛАН НА 90 ДНЕЙ
+   ========================================================== */
+const plan=[
+  {
+    title:"Фаза 1 · JavaScript глубже",
+    sub:"Дни 1–30",
+    tasks:[
+      "Промисы, async/await и fetch на практике",
+      "Модули, деструктуризация, современный синтаксис",
+      "Проект: интерактивный список задач на чистом JS",
+      "Git: осмысленные коммиты и работа с ветками"
+    ]
+  },
+  {
+    title:"Фаза 2 · Сборка и фреймворк",
+    sub:"Дни 31–60",
+    tasks:[
+      "Vite и npm: структура проекта и сборка",
+      "Компоненты, props и состояние в React или Vue",
+      "Работа с API: загрузка, ошибки, пустые состояния",
+      "Роутинг, формы и валидация"
+    ]
+  },
+  {
+    title:"Фаза 3 · Портфолио и собеседования",
+    sub:"Дни 61–90",
+    tasks:[
+      "2–3 проекта с README и живым демо",
+      "Доступность и производительность по Lighthouse",
+      "Резюме, GitHub и профиль с проектами",
+      "Мок-собеседования и разбор типовых задач"
+    ]
+  }
+];
+
+const planGrid=$("#planGrid"),planDoneEl=$("#planDone"),planTotalEl=$("#planTotal"),
+      planBar=$("#planBar"),planPctEl=$("#planPct");
+
+const totalTasks=plan.reduce((sum,p)=>sum+p.tasks.length,0);
+let planState=store.get("lecture08.plan",new Array(totalTasks).fill(false));
+if(!Array.isArray(planState)||planState.length!==totalTasks){
+  planState=new Array(totalTasks).fill(false);
+}
+
+function renderPlan(){
+  planGrid.innerHTML="";
+  let counter=0;
+  plan.forEach(phase=>{
+    const col=document.createElement("div");
+    col.className="phase";
+    const head=document.createElement("div");
+    head.className="phase-head";
+    head.innerHTML=`<span class="phase-num">${plan.indexOf(phase)+1}</span>
+      <span><b>${phase.title}</b><small>${phase.sub}</small></span>`;
+    col.appendChild(head);
+
+    phase.tasks.forEach(task=>{
+      const idx=counter++;
+      const row=document.createElement("div");
+      row.className="task"+(planState[idx]?" done":"");
+      const id="planTask"+idx;
+      row.innerHTML=`
+        <input type="checkbox" id="${id}" ${planState[idx]?"checked":""}>
+        <label for="${id}">${task}</label>`;
+      const input=row.querySelector("input");
+      input.addEventListener("change",()=>{
+        planState[idx]=input.checked;
+        row.classList.toggle("done",input.checked);
+        store.set("lecture08.plan",planState);
+        updatePlanProgress();
+      });
+      col.appendChild(row);
+    });
+    planGrid.appendChild(col);
+  });
+  updatePlanProgress();
+}
+
+function updatePlanProgress(){
+  const done=planState.filter(Boolean).length;
+  const pct=Math.round(done/totalTasks*100);
+  planDoneEl.textContent=done;
+  planTotalEl.textContent=totalTasks;
+  planBar.style.width=pct+"%";
+  planPctEl.textContent=pct+"%";
+}
+
+$("#planReset").addEventListener("click",()=>{
+  planState=new Array(totalTasks).fill(false);
+  store.set("lecture08.plan",planState);
+  renderPlan();
+  showToast("Прогресс плана сброшен");
+});
+
+$("#planExport").addEventListener("click",()=>{
+  const lines=["План развития фронтенд-разработчика · 90 дней",""];
+  let counter=0;
+  plan.forEach(phase=>{
+    lines.push(phase.title+" ("+phase.sub+")");
+    phase.tasks.forEach(task=>{
+      const mark=planState[counter++]?"[x]":"[ ]";
+      lines.push("  "+mark+" "+task);
+    });
+    lines.push("");
+  });
+  const done=planState.filter(Boolean).length;
+  lines.push(`Прогресс: ${done} из ${totalTasks} задач`);
+  downloadFile("frontend-plan-90-days.txt",lines.join("\n"));
+  showToast("План скачан");
+});
+
+function downloadFile(name,content){
+  const blob=new Blob([content],{type:"text/plain;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download=name;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+renderPlan();
+
+})();
+</script>
+</body>
+</html>
